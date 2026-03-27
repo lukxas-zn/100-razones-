@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi princesita ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rose: #ff758f;
+            --soft-pink: #ffb3c1;
+            --dark-pink: #c9184a;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff0f3;
+            color: #590d22;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+        }
+
+        .btn-open {
+            background: var(--rose);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 117, 143, 0.4);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.1);
+            background: var(--dark-pink);
+        }
+
+        #lista-razones {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .razon-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--rose);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+
+        .razon-item span {
+            color: var(--rose);
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .seccion-final {
+            margin-top: 50px;
+            text-align: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 30px;
+            border: 3px dashed var(--soft-pink);
+        }
+
+        .btn-final {
+            background: #590d22;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* --- VENTANA MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(89, 13, 34, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .modal-content h2 { font-family: 'Dancing Script', cursive; color: var(--dark-pink); font-size: 2.5rem; }
+        .close-modal { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.5rem; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="hero" id="portada">
+        <h1>Hola Bebita ❤️</h1>
+        <p>Tengo algo que decirte...</p>
+        <button class="btn-open" onclick="mostrarRazones()">Abrir las 100 razones</button>
+    </div>
+
+    <div id="lista-razones">
+        <h2 style="text-align: center; font-family: 'Dancing Script'; font-size: 3rem;">100 razones por las que te amo</h2>
+        
+        <div id="contenedor-items"></div>
+
+        <div class="seccion-final">
+            <h3>Pero también hay...</h3>
+            <button class="btn-final" onclick="abrirModal()">1 razón por la cual no te amo</button>
+        </div>
+    </div>
+
+    <div class="modal" id="miModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+            <h2>Mi Princesita...</h2>
+            <p style="font-size: 1.2rem; line-height: 1.6; font-weight: 600;">
+                Ninguna, nunca tendré pensado irme y nunca te dejaré ir y menos con otro, te amo mi princesita.
+            </p>
+            <p>❤️ ❤️ ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const razones = [
+            "Como me tratas", "Como no tienes amigos", "Tus ojos", "Tu sonrisa", "La forma en la que me quieres",
+            "La forma en la que me amas", "Lo mucho que quieres a tu familia", "Lo mucho que quieres a el gato que no es tuyo",
+            "Lo tonta que eres", "Tus gusto musical (no anuel)", "Como me haces sentir cuando estoy contigo",
+            "Tu pelo", "Como me haces reír cuando estoy mal", "Tu personalidad", "Tu paciencia",
+            "Tu voz AUNQUE MAL LA ESCUCHÉ", "Como piensas", "Lo mucho que te preocupas por mi", "Tus buenos dias",
+            "Tus buenas noches", "La confianza que tienes", "Lo buena que eres", "Como me hablas",
+            "Lo dramatica que eres", "Lo hot que eres", "Como me haces tener ganas", "Lo bebita que eres",
+            "Tu risa", "Tus chistes de mierda", "Lo agradecida que eres (+-)", "Lo mal que hablas de los demás",
+            "Nuestra conexion", "Cuando eres tu misma", "Lo preciosa que eres", "Lo comodo que estoy cuando te hablo",
+            "Siempre estas cuando te necesito", "Lo lista que eres (pocas veces)", "Lo cariñosa que eres",
+            "Tus llamadas", "Tus mensajes bonitos", "Por tus te amo", "Por las promesas", "Por como insultas",
+            "Como no te importa la opinion de los demas", "Tus consejos", "Lo divertida que eres", "Lo indecisa que eres",
+            "Como te dejas ayudar", "Por como me gusta escucharte", "Como te ries por todo", "Por como eres en si",
+            "Porque me haces el mas feliz", "Por como piensas como chimpancé", "Lo seguro que me haces sentir",
+            "Tus labios", "Tu cuerpo", "Tus gestos", "Tu beso", "Tu forma de vestir", "Tu verguenza",
+            "Tu mirada", "Tu sensibilidad", "Por como me entiendes", "Por como te entiendo", "Lo perfecta que eres",
+            "Como eres de rarita", "Tus temas de mierd", "Nuestro humor de mierda", "Tu miedo a las cosas",
+            "Tu olor a marihuana", "Tu brillo en tus ojos", "Tu preocupación por mi y por tu familia", "Tu color de ojos",
+            "Nuestras fotos con IA", "Tu compañia", "Tus Besitos virtuales", "Tus gustos", "Nuestras largas conversaciones",
+            "Te gustan los peques", "Tu nariz", "Tu manera de hablar", "Tu manera de escuchar", "Tu perdon",
+            "Me haces ser mejor", "Vales mas que nada", "Tus manos", "Tus lagrimas", "Tu esfuerzo", "Lo unica que eres",
+            "Nuestros planes", "Tus cejas", "Tus pestañas", "Tu abdomen", "Tu cara", "Cuando solo nos entendemos nosotros dos",
+            "Nuestros secretos", "Tu estilo", "Por tu color blanquita fosforescente", "Por como te alegras por mi",
+            "Tu corazon", "Y porque eres tu bebita"
+        ];
+
+        function mostrarRazones() {
+            document.getElementById('portada').style.display = 'none';
+            const contenedor = document.getElementById('contenedor-items');
+            const lista = document.getElementById('lista-razones');
+            lista.style.display = 'block';
+
+            razones.forEach((razon, index) => {
+                const div = document.createElement('div');
+                div.className = 'razon-item';
+                div.innerHTML = `<span>${index + 1}.</span> ${razon}`;
+                contenedor.appendChild(div);
+            });
+        }
+
+        function abrirModal() {
+            document.getElementById('miModal').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('miModal').style.display = 'none';
+        }
+    </script>
+</body>
+  </html>
+  
